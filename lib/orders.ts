@@ -19,6 +19,7 @@ export type Address = {
 };
 export type Order = {
   id: number;
+  created_at: string;
   status: "paid" | "shipped" | "delivered";
   stripe_session_id: string;
   stripe_payment_intent_id: string | null;
