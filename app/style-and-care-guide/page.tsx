@@ -27,7 +27,9 @@ export default async function StyleAndCareGuidePage() {
       </p>
 
       {guides.length > 0 ? (
-        <GuideList guides={guides} showDates />
+        <div className="mx-auto max-w-[840px]">
+          <GuideList guides={guides} showDates />
+        </div>
       ) : (
         <p className="text-center text-sm text-muted">New guides are on their way. Please check back soon.</p>
       )}

@@ -7,6 +7,7 @@ import Footer from "./Footer";
 import Header from "./Header";
 import Price from "./Price";
 import ProductGallery from "./ProductGallery";
+import TrackProductView from "./TrackProductView";
 
 type ProductDetailProps = {
   product: ProductWithCollection;
@@ -14,9 +15,17 @@ type ProductDetailProps = {
 
 export default function ProductDetail({ product }: ProductDetailProps) {
   const { collection } = product;
+  // Only what tracking needs is sent to the browser.
+  const tracked = {
+    slug: product.slug,
+    name: product.name,
+    price_cad: product.price_cad,
+    price_usd: product.price_usd,
+  };
 
   return (
     <>
+      <TrackProductView {...tracked} />
       <AnnouncementBar />
       <Header />
       <main className="mx-auto max-w-[1280px] px-6 py-[70px]">
@@ -57,7 +66,7 @@ export default function ProductDetail({ product }: ProductDetailProps) {
               <>
                 <div className="grid gap-3 sm:grid-cols-2">
                   <CheckoutButton items={[{ slug: product.slug, quantity: 1 }]} label="Buy Now" />
-                  <AddToCartButton slug={product.slug} />
+                  <AddToCartButton product={tracked} />
                 </div>
                 <p className="mt-4 text-[12px] text-muted">
                   Free returns within 60 days of delivery.{" "}

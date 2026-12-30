@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import ClearCart from "@/components/ClearCart";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import PurchaseReport from "@/components/PurchaseReport";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -13,12 +15,19 @@ export const metadata: Metadata = {
 
 // Where Stripe sends the customer after a successful payment. ?from=cart means
 // the cart was paid for, so it's emptied; after Buy Now the cart is left alone.
+// ?session_id= is the Stripe Checkout Session, used only to report the sale to analytics.
 export default async function CheckoutSuccessPage({ searchParams }: PageProps<"/checkout/success">) {
-  const { from } = await searchParams;
+  const { from, session_id } = await searchParams;
 
   return (
     <>
       {from === "cart" && <ClearCart />}
+      {typeof session_id === "string" && (
+        // Streams in afterwards, so a slow Stripe lookup never delays the thank-you message.
+        <Suspense fallback={null}>
+          <PurchaseReport sessionId={session_id} />
+        </Suspense>
+      )}
       <AnnouncementBar />
       <Header />
       <main className="mx-auto max-w-[640px] px-6 py-[100px] text-center">

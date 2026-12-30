@@ -60,7 +60,7 @@ export function parseOrderNumber(reference: string | null | undefined): number |
 
 // Checkout puts "slug xN, slug xN" in the session metadata (lib/checkout.ts), in the same
 // order as the line items. That is how a line item finds its product, and its photo.
-function slugsFromMetadata(metadata: Stripe.Metadata | null): (string | null)[] {
+export function slugsFromMetadata(metadata: Stripe.Metadata | null): (string | null)[] {
   return (metadata?.items ?? "").split(",").map((entry) => entry.trim().match(/^(\S+) x\d+$/)?.[1] ?? null);
 }
 

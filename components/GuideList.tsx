@@ -2,9 +2,10 @@ import Link from "next/link";
 import { formatDate, type GuideSummary } from "@/lib/content";
 
 // Guide links styled like the FAQ rows: white bordered rectangles, serif titles.
+// Fills its container, so each page sets the width.
 export default function GuideList({ guides, showDates }: { guides: GuideSummary[]; showDates?: boolean }) {
   return (
-    <ul className="mx-auto max-w-[840px]">
+    <ul>
       {guides.map((guide) => (
         <li key={guide.slug} className="mb-3">
           <Link

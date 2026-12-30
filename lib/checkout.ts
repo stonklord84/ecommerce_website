@@ -58,7 +58,9 @@ export async function createCheckoutSession({
         .join(", ")
         .slice(0, 500),
     },
-    success_url: successUrl,
+    // Stripe replaces {CHECKOUT_SESSION_ID} with the real ID, which tells the success page
+    // which order to report to analytics. The braces must stay unescaped.
+    success_url: `${successUrl}${successUrl.includes("?") ? "&" : "?"}session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: cancelUrl,
   });
 

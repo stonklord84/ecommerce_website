@@ -20,7 +20,7 @@ function readCookie(): Currency | null {
   return toCurrency(match?.[1]);
 }
 
-function read(): Currency {
+export function getCurrency(): Currency {
   let saved: Currency | null = null;
   try {
     saved = toCurrency(localStorage.getItem(STORAGE_KEY));
@@ -51,5 +51,5 @@ export function setCurrency(currency: Currency) {
 
 // Pages are pre-rendered in CAD; the saved choice applies right after load.
 export function useCurrency(): Currency {
-  return useSyncExternalStore(subscribe, read, () => "cad");
+  return useSyncExternalStore(subscribe, getCurrency, () => "cad");
 }

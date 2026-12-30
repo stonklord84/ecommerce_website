@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ProductDetail from "@/components/ProductDetail";
-import { getProduct, getProductSlugs } from "@/lib/products";
+import { getProduct, getProductSlugs, isOutOfStock } from "@/lib/products";
 import { site } from "@/lib/site";
 
 // Re-fetch from Supabase at most once an hour. Products added after a build
@@ -47,6 +47,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
       url: `${site.url}/products/${product.slug}`,
       price: product.price_cad.toFixed(2),
       priceCurrency: "CAD",
+      availability: isOutOfStock(product) ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
     },
   };
 
