@@ -1,7 +1,7 @@
 -- Editable site content: FAQ, Silk Library cards, and the Style and Care Guide.
 -- Run once in the Supabase dashboard: SQL Editor → New query → paste → Run.
 -- Then add a Database Webhook for each of the three tables (Insert/Update/Delete →
--- POST https://lumiereeast.com/api/revalidate with header x-revalidate-secret), the same
+-- POST https://www.lumiereeast.com/api/revalidate with header x-revalidate-secret), the same
 -- as the existing products/collections webhooks, so edits appear on the site immediately.
 --
 -- Text columns marked "Markdown" accept: ## Heading, ### Subheading, **bold**, *italic*,
