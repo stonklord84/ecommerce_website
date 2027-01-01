@@ -1,5 +1,7 @@
 import Link from "next/link";
+import type { Currency } from "@/lib/currency";
 import { isOutOfStock, type ProductWithCollection } from "@/lib/products";
+import { productImageAlt } from "@/lib/seo";
 import AnnouncementBar from "./AnnouncementBar";
 import AddToCartButton from "./AddToCartButton";
 import CheckoutButton from "./CheckoutButton";
@@ -11,9 +13,10 @@ import TrackProductView from "./TrackProductView";
 
 type ProductDetailProps = {
   product: ProductWithCollection;
+  currency: Currency;
 };
 
-export default function ProductDetail({ product }: ProductDetailProps) {
+export default function ProductDetail({ product, currency }: ProductDetailProps) {
   const { collection } = product;
   // Only what tracking needs is sent to the browser.
   const tracked = {
@@ -30,16 +33,21 @@ export default function ProductDetail({ product }: ProductDetailProps) {
       <Header />
       <main className="mx-auto max-w-[1280px] px-6 py-[70px]">
         <nav aria-label="Breadcrumb" className="mb-8 text-[11px] uppercase tracking-[2px] text-muted">
-          <Link href="/#collections" className="transition duration-300 ease-silk hover:text-gold">
+          <Link href="/collections" className="transition duration-300 ease-silk hover:text-gold">
             Collections
           </Link>
           <span className="mx-2">/</span>
-          <span>{collection.name}</span>
+          <Link href={`/collections/${collection.slug}`} className="transition duration-300 ease-silk hover:text-gold">
+            {collection.name}
+          </Link>
         </nav>
 
         <div className="grid items-start gap-10 md:grid-cols-2 lg:gap-[60px]">
           <div className="border border-line bg-white p-[18px]">
-            <ProductGallery images={product.image_urls} alt={product.name} />
+            <ProductGallery
+              images={product.image_urls.map((src) => ({ src, alt: productImageAlt(product, src) }))}
+              placeholderAlt={product.name}
+            />
           </div>
 
           <div className="flex flex-col">
@@ -60,7 +68,7 @@ export default function ProductDetail({ product }: ProductDetailProps) {
 
             {collection.product_spec?.trim() && <ProductSpec spec={collection.product_spec} />}
 
-            <p className="mb-6 font-serif text-[26px] font-semibold text-gold"><Price product={product} /></p>
+            <p className="mb-6 font-serif text-[26px] font-semibold text-gold"><Price product={product} prerendered={currency} /></p>
 
             {!isOutOfStock(product) && (
               <>

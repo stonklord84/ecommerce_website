@@ -5,15 +5,16 @@ import { useState } from "react";
 import ProductImage from "./ProductImage";
 
 type ProductGalleryProps = {
-  images: string[];
-  alt: string;
+  images: { src: string; alt: string }[];
+  // Used when the product has no photos yet.
+  placeholderAlt: string;
 };
 
 const arrowClass =
   "absolute top-1/2 z-10 flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-line bg-white/85 text-xl text-ink transition duration-300 ease-silk hover:bg-gold hover:text-white";
 
 // Main image with left/right arrows and clickable thumbnails. Starts on the first image.
-export default function ProductGallery({ images, alt }: ProductGalleryProps) {
+export default function ProductGallery({ images, placeholderAlt }: ProductGalleryProps) {
   const [index, setIndex] = useState(0);
   const count = images.length;
 
@@ -30,8 +31,8 @@ export default function ProductGallery({ images, alt }: ProductGalleryProps) {
     >
       <div className="relative">
         <ProductImage
-          src={images[index] ?? null}
-          alt={count > 1 ? `${alt} — image ${index + 1} of ${count}` : alt}
+          src={images[index]?.src ?? null}
+          alt={images[index]?.alt ?? placeholderAlt}
           sizes="(min-width: 768px) 50vw, 100vw"
           priority={index === 0}
         />
@@ -60,7 +61,7 @@ export default function ProductGallery({ images, alt }: ProductGalleryProps) {
 
       {count > 1 && (
         <div className="mt-3 grid grid-cols-4 gap-3">
-          {images.map((src, i) => (
+          {images.map(({ src, alt }, i) => (
             <button
               key={src}
               type="button"
@@ -71,7 +72,7 @@ export default function ProductGallery({ images, alt }: ProductGalleryProps) {
                 i === index ? "border-gold" : "border-transparent opacity-70 hover:opacity-100"
               }`}
             >
-              <Image src={src} alt="" fill sizes="120px" className="object-cover" />
+              <Image src={src} alt={alt} fill sizes="120px" className="object-cover" />
             </button>
           ))}
         </div>

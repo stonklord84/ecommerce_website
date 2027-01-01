@@ -14,7 +14,7 @@ export default function Header() {
         <nav className="flex flex-1 justify-start">
           <ul className="hidden gap-[30px] sm:flex">
             <li>
-              <Link href="/#collections" className={navLink}>Collections</Link>
+              <Link href="/collections" className={navLink}>Collections</Link>
             </li>
             <li>
               <Link href="/#philosophy" className={navLink}>Our Story</Link>

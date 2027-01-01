@@ -3,8 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Components } from "react-markdown";
 import GuideLayout from "@/components/GuideLayout";
+import JsonLd from "@/components/JsonLd";
 import Markdown from "@/components/Markdown";
 import { formatDate, getGuide, getGuides } from "@/lib/content";
+import { breadcrumbJsonLd, defaultShareImage, shareMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 // Re-fetch from Supabase at most once an hour (the /api/revalidate webhook makes edits
@@ -17,19 +19,31 @@ export async function generateStaticParams() {
   return guides.map((g) => ({ slug: g.slug }));
 }
 
+// The article's first picture, if it has one.
+function firstImage(body: string): string | null {
+  return body.match(/!\[[^\]]*\]\(\s*<?(https?:\/\/[^\s)>]+)/)?.[1] ?? null;
+}
+
 export async function generateMetadata({ params }: PageProps<"/style-and-care-guide/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const guide = await getGuide(slug);
   if (!guide) return {};
 
+  const share = shareMetadata({
+    title: guide.title,
+    description: guide.excerpt,
+    path: `/style-and-care-guide/${guide.slug}`,
+    image: firstImage(guide.body) ?? (await defaultShareImage()),
+    type: "article",
+  });
+
   return {
     title: guide.seo_title ?? guide.title,
     description: guide.meta_description,
-    alternates: { canonical: `/style-and-care-guide/${guide.slug}` },
+    ...share,
     openGraph: {
+      ...share.openGraph,
       type: "article",
-      title: guide.seo_title ?? guide.title,
-      description: guide.meta_description,
       publishedTime: guide.published_at,
       ...(guide.updated_at && { modifiedTime: guide.updated_at }),
     },
@@ -85,9 +99,12 @@ export default async function GuidePage({ params }: PageProps<"/style-and-care-g
 
   return (
     <GuideLayout>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      <JsonLd data={jsonLd} />
+      <JsonLd
+        data={breadcrumbJsonLd(
+          ["Style and Care Guide", "/style-and-care-guide"],
+          [guide.title, `/style-and-care-guide/${guide.slug}`],
+        )}
       />
       <article>
         <nav className="mb-6 text-center text-[11px] font-semibold uppercase tracking-[3px] text-gold">

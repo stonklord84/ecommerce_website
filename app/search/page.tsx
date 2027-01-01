@@ -59,7 +59,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
         {q && results.length === 0 && (
           <div className="text-center text-sm text-muted">
             <p className="mb-4">No pieces match &ldquo;{q}&rdquo;. Try a different word, or browse our collections.</p>
-            <Link href="/#collections" className="border-b border-gold text-ink">
+            <Link href="/collections" className="border-b border-gold text-ink">
               View all collections
             </Link>
           </div>

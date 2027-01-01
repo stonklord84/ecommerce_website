@@ -67,6 +67,10 @@ export const getCollections = cache(async (): Promise<CollectionWithProducts[]> 
   return data.map((c) => ({ ...c, products: (c.products as ProductRow[]).map(toProduct) }));
 });
 
+export async function getCollection(slug: string): Promise<CollectionWithProducts | null> {
+  return (await getCollections()).find((c) => c.slug === slug) ?? null;
+}
+
 export const getProduct = cache(async (slug: string): Promise<ProductWithCollection | null> => {
   const { data, error } = await supabase
     .from("products")

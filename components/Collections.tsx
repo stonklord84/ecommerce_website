@@ -4,8 +4,7 @@ import { useSyncExternalStore } from "react";
 import { readTab, saveTab, subscribeTab } from "@/lib/collection-tab";
 import type { CollectionWithProducts } from "@/lib/products";
 import BespokePanel from "./BespokePanel";
-import Price from "./Price";
-import ProductCard from "./ProductCard";
+import CollectionProducts from "./CollectionProducts";
 import SectionHeader from "./SectionHeader";
 
 type CollectionsProps = {
@@ -22,10 +21,6 @@ export default function Collections({ collections }: CollectionsProps) {
   const active = Math.max(0, slugs.indexOf(saved ?? ""));
   const tabs = [...collections.map((c) => c.name), "Atelier Bespoke"];
   const collection = collections[active];
-  const lowestPriced = collection?.products.reduce(
-    (min, p) => (p.price_cad < min.price_cad ? p : min),
-    collection.products[0],
-  );
 
   return (
     <section id="collections" className="mx-auto max-w-[1280px] px-6 py-[70px]">
@@ -55,32 +50,7 @@ export default function Collections({ collections }: CollectionsProps) {
         {!collection ? (
           <BespokePanel />
         ) : (
-          <>
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded border border-line bg-white px-5 py-4">
-              <div className="flex flex-wrap gap-5 text-xs text-muted">
-                {collection.specs.map((spec) => (
-                  <div key={spec.label}>
-                    {spec.label}:<strong className="ml-1 text-ink">{spec.value}</strong>
-                  </div>
-                ))}
-              </div>
-              {lowestPriced && (
-                <div className="font-serif text-[22px] font-semibold text-gold">
-                  <Price product={lowestPriced} />
-                </div>
-              )}
-            </div>
-
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {collection.products.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  description={collection.description}
-                />
-              ))}
-            </div>
-          </>
+          <CollectionProducts collection={collection} />
         )}
       </div>
     </section>

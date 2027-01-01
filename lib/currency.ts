@@ -49,7 +49,8 @@ export function setCurrency(currency: Currency) {
   listeners.forEach((listener) => listener());
 }
 
-// Pages are pre-rendered in CAD; the saved choice applies right after load.
-export function useCurrency(): Currency {
-  return useSyncExternalStore(subscribe, getCurrency, () => "cad");
+// Pages are pre-rendered in CAD unless they say otherwise; the saved choice applies
+// right after load.
+export function useCurrency(prerendered: Currency = "cad"): Currency {
+  return useSyncExternalStore(subscribe, getCurrency, () => prerendered);
 }

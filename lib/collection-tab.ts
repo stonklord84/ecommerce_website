@@ -1,5 +1,4 @@
-// Which homepage collection tab is open. Shared by the Collections tabs and the
-// footer's collection links (components/CollectionLink.tsx).
+// Which homepage collection tab is open. Used by the Collections tabs.
 //
 // Remembered in sessionStorage (by collection slug, so reordering collections
 // doesn't change it), so coming back from a product page reopens it.

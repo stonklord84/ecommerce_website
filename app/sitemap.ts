@@ -1,13 +1,13 @@
 import type { MetadataRoute } from "next";
 import { getGuides } from "@/lib/content";
-import { getProductSlugs } from "@/lib/products";
+import { getCollections, getProductSlugs } from "@/lib/products";
 import { site } from "@/lib/site";
 
 // Rebuilt at most hourly, and immediately whenever a Supabase webhook calls /api/revalidate.
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [productSlugs, guides] = await Promise.all([getProductSlugs(), getGuides()]);
+  const [productSlugs, guides, collections] = await Promise.all([getProductSlugs(), getGuides(), getCollections()]);
 
   return [
     { url: site.url, changeFrequency: "weekly", priority: 1 },
@@ -17,6 +17,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: g.updated_at ?? g.published_at,
       changeFrequency: "monthly" as const,
       priority: 0.7,
+    })),
+    ...["/collections", ...collections.map((c) => `/collections/${c.slug}`)].map((path) => ({
+      url: `${site.url}${path}`,
+      changeFrequency: "weekly" as const,
+      priority: 0.9,
     })),
     ...productSlugs.map((slug) => ({
       url: `${site.url}/products/${slug}`,
